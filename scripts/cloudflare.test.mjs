@@ -37,7 +37,7 @@ test('official Demo rejects mixed modes and incomplete protection at config and 
     assert.throws(() => validateWorker(site, { name }, broken))
   }
   assert.throws(() => validateWorker(site, { name }, { ...worker, assets: { runWorkerFirst: false } }))
-  for (const key of ['BF16_API_KEY', 'EVOLINK_API_KEY', 'OPENROUTER_API_KEY', 'FAL_KEY', 'COMMERCE_DB', 'STRIPE_SECRET_KEY', 'MEDIA_BUCKET']) {
+  for (const key of ['BF16_API_KEY', 'EVOLINK_API_KEY', 'OPENROUTER_API_KEY', 'SUB2API_API_KEY', 'FAL_KEY', 'COMMERCE_DB', 'STRIPE_SECRET_KEY', 'MEDIA_BUCKET']) {
     assert.throws(() => validateWorker(site, { name }, { ...worker, env: { ...worker.env, [key]: secret } }))
   }
 })
@@ -257,6 +257,7 @@ test('OpenRouter text provider drives selector, model and OPENROUTER_API_KEY sec
       needsText: true,
       secretKey: 'OPENROUTER_API_KEY',
       modelBinding: { key: 'OPENROUTER_MODEL', value: 'openai/gpt-4.1-mini' },
+      baseUrlBinding: null,
       selectorBinding: { key: 'MEDIA_TEXT_PROVIDER', value: 'openrouter' },
     })
 
@@ -357,7 +358,7 @@ test('OpenRouter text provider drives selector, model and OPENROUTER_API_KEY sec
     )
     assert.throws(
       () => projectCheckRuntime({ testProtection: false, media: { enabled: true, textProvider: 'fal', units: { 'agent-api': 1 } } }),
-      /bf16 or openrouter/,
+      /bf16, openrouter, or sub2api/,
     )
 
     // 4) Owner mode and acceptanceOnly explicitly reject OpenRouter
@@ -368,6 +369,54 @@ test('OpenRouter text provider drives selector, model and OPENROUTER_API_KEY sec
     assert.throws(
       () => projectCheckRuntime({ testProtection: false, media: { enabled: true, acceptanceOnly: true, textProvider: 'openrouter', openrouterModel: 'openai/gpt-4.1-mini', units: { 'agent-api': 1 } } }),
       /Paid acceptance mode currently supports only the default BF16\.ai \+ EvoLink/,
+    )
+
+    // 5) Sub2API compiles its own origin, model and secret, and never borrows BF16 or OpenRouter keys
+    const subSite = {
+      testProtection: false,
+      media: {
+        enabled: true,
+        textProvider: 'sub2api',
+        sub2apiModel: 'gpt-4.1-mini',
+        sub2apiBaseUrl: 'https://sub2api.example.com/v1',
+        units: { 'agent-api': 1 },
+      },
+    }
+    assert.deepEqual(resolveTextProviderConfig(subSite.media), {
+      provider: 'sub2api',
+      needsText: true,
+      secretKey: 'SUB2API_API_KEY',
+      modelBinding: { key: 'SUB2API_MODEL', value: 'gpt-4.1-mini' },
+      baseUrlBinding: { key: 'SUB2API_BASE_URL', value: 'https://sub2api.example.com' },
+      selectorBinding: { key: 'MEDIA_TEXT_PROVIDER', value: 'sub2api' },
+    })
+    const subWorker = {
+      ...orWorker,
+      env: {
+        ...orWorker.env,
+        MEDIA_TEXT_PROVIDER: text('sub2api'),
+        SUB2API_MODEL: text('gpt-4.1-mini'),
+        SUB2API_BASE_URL: text('https://sub2api.example.com'),
+        SUB2API_API_KEY: secret,
+      },
+    }
+    delete subWorker.env.OPENROUTER_MODEL
+    delete subWorker.env.OPENROUTER_API_KEY
+    const subPlan = projectValidateWorker(subSite, { name }, subWorker)
+    assert.ok(subPlan.secrets.includes('SUB2API_API_KEY'))
+    assert.equal(subPlan.secrets.includes('BF16_API_KEY'), false)
+    assert.equal(subPlan.secrets.includes('OPENROUTER_API_KEY'), false)
+    assert.throws(
+      () => projectCheckRuntime({ testProtection: false, media: { enabled: true, textProvider: 'sub2api', sub2apiModel: 'gpt-4.1-mini', units: { 'agent-api': 1 } } }),
+      /media\.sub2apiBaseUrl/,
+    )
+    assert.throws(
+      () => projectCheckRuntime({ testProtection: false, media: { enabled: true, textProvider: 'sub2api', sub2apiModel: 'gpt-4.1-mini', sub2apiBaseUrl: 'http://sub2api.example.com', units: { 'agent-api': 1 } } }),
+      /HTTPS/,
+    )
+    assert.throws(
+      () => resolveTextProviderConfig({ ownerMode: true, textProvider: 'sub2api', sub2apiModel: 'gpt-4.1-mini', sub2apiBaseUrl: 'https://sub2api.example.com', units: { 'launch-assistant': 1 } }),
+      /Owner studio currently supports only the default BF16\.ai \+ EvoLink/,
     )
   } finally {
     for (const [key, value] of Object.entries(prev)) {

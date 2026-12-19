@@ -33,6 +33,7 @@ const features = {
 
 const OPENROUTER_ADDON_FILES = new Set([
   'src/media/ai/openrouter-text.ts',
+  'src/media/ai/sub2api-text.ts',
   'src/media/ai/text-script.ts',
   'media/text-provider.ts',
 ])

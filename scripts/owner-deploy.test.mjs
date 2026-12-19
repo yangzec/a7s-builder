@@ -79,7 +79,8 @@ test('the 2-key owner command provisions and verifies a ' + initial + ' project 
 test('ownerSetup explicitly blocks non-default text provider (OpenRouter) and conflicting media settings without mutating site.config.json', async t => {
   const conflicts = [
     [{ textProvider: 'openrouter', openrouterModel: 'openai/gpt-4.1-mini' }, /Owner studio currently supports only the default BF16\.ai \+ EvoLink/],
-    [{ textProvider: '   ' }, /bf16 or openrouter/],
+    [{ textProvider: '   ' }, /bf16, openrouter, or sub2api/],
+    [{ textProvider: 'sub2api', sub2apiModel: 'gpt-4.1-mini', sub2apiBaseUrl: 'https://sub2api.example.com' }, /Owner studio currently supports only the default BF16\.ai \+ EvoLink/],
     [{ acceptanceOnly: true }, /media\.acceptanceOnly/],
     [{ acceptanceOnly: 'true' }, /media\.acceptanceOnly/],
     [{ bf16Model: 'qwen/qwen4-35b-a3b-uncensored' }, /media\.bf16Model/],

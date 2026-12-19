@@ -363,7 +363,7 @@ export default {
     add: "--add는 src/routes/index.tsx를 유지합니다. Commerce 기능은 설정에서 따로 켤 수 있습니다.",
     interfaces: "네 가지 확장 지점",
     adapters: [
-      "텍스트는 BF16.ai, 미디어는 EvoLink가 기본입니다. 일반 Commerce 텍스트에는 OpenRouter도 쓸 수 있습니다.",
+      "텍스트는 BF16.ai, 미디어는 EvoLink가 기본입니다. 일반 Commerce 텍스트에는 OpenRouter나 직접 배포한 Sub2API도 쓸 수 있습니다.",
       "SKU별 Waffo Pancake, Dodo 또는 Stripe.",
       "기본 Cloudflare Email 외에 Resend와 SMTP도 지원합니다.",
       "로컬 모의 실행 또는 @cloudflare/sandbox.",
@@ -440,7 +440,7 @@ export default {
     items: [
       [
         '멀티모달 생성',
-        '텍스트는 BF16.ai, 미디어는 EvoLink가 기본입니다. 일반 Commerce 텍스트에는 OpenRouter도 쓸 수 있습니다.',
+        '텍스트는 BF16.ai, 미디어는 EvoLink가 기본입니다. 일반 Commerce 텍스트에는 OpenRouter나 직접 배포한 Sub2API도 쓸 수 있습니다.',
       ],
       ['작업 대기열', '영상 렌더링이나 대조 작업 중 창을 닫아도 계속 돌아가요. 돌아와서 진행 상황을 확인하세요.'],
       ['작품 보관', '결과물은 R2에 저장되어 계정·팀별로 격리되며, 로그인하면 언제든 다시 내려받을 수 있습니다.'],

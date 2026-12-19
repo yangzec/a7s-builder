@@ -70,6 +70,7 @@ export function configuredTextModel(env: MediaEnv): string | undefined {
   const provider = configuredTextProvider(env)
   if (provider === 'bf16') return env.BF16_MODEL?.trim() || defaultBf16Model
   if (provider === 'openrouter') return env.OPENROUTER_MODEL?.trim() || undefined
+  if (provider === 'sub2api') return env.SUB2API_MODEL?.trim() || undefined
   return undefined
 }
 
@@ -128,6 +129,7 @@ export function configuration(
   const accountReady = requested && Boolean(commerce && mediaDatabase(env) && mediaOrigin(env) && env.MEDIA_BUCKET && env.MEDIA_QUEUE) &&
     (!ownerFirstRun || (/^[a-f0-9]{64}$/.test(env.MEDIA_OWNER_LOGIN_HASH ?? '') && isDefaultTextProvider(env) &&
       !env.BF16_BASE_URL && !env.EVOLINK_BASE_URL && !env.BF16_MODEL && !env.OPENROUTER_API_KEY && !env.OPENROUTER_MODEL &&
+      !env.SUB2API_API_KEY && !env.SUB2API_MODEL && !env.SUB2API_BASE_URL &&
       env.MEDIA_ACCEPTANCE_ONLY !== 'true' && installed('launch-assistant')))
   const enabledModalities = enabledModalitiesFor(installed)
   const copy = requested && resolveModalityReady('text', enabledModalities, env, providerOptions)

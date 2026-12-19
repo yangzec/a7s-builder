@@ -802,6 +802,7 @@ export class MediaService {
         (this.env.MEDIA_TTS_PROVIDER && this.env.MEDIA_TTS_PROVIDER.trim().toLowerCase() !== 'evolink') ||
         (this.env.BF16_MODEL && this.env.BF16_MODEL !== 'deepseek/deepseek-v4.1-flash-uncensored') ||
         this.env.OPENROUTER_API_KEY || this.env.OPENROUTER_MODEL ||
+        this.env.SUB2API_API_KEY || this.env.SUB2API_MODEL || this.env.SUB2API_BASE_URL ||
         this.env.BF16_BASE_URL || this.env.EVOLINK_BASE_URL) {
       throw new MediaError('acceptance_scope_required', 403)
     }

@@ -362,7 +362,7 @@ export default {
     add: "用 --add 追加模块，保留自定义首页 src/routes/index.tsx。Commerce 内的功能再按配置逐项开启。",
     interfaces: "四类服务可以换",
     adapters: [
-      "文本默认用 BF16.ai，多媒体默认用 EvoLink。普通 Commerce 文本也可选 OpenRouter。",
+      "文本默认用 BF16.ai，多媒体默认用 EvoLink。普通 Commerce 文本也可选 OpenRouter，或自部署的 Sub2API。",
       "按 SKU 选 Waffo Pancake、Dodo 或 Stripe。",
       "默认用 Cloudflare Email，也可选 Resend 或 SMTP。",
       "本地模拟执行，线上可用 @cloudflare/sandbox。",
@@ -439,7 +439,7 @@ export default {
     items: [
       [
         '多模态生成',
-        '文本默认用 BF16.ai，多媒体默认用 EvoLink。普通 Commerce 文本也可选 OpenRouter。',
+        '文本默认用 BF16.ai，多媒体默认用 EvoLink。普通 Commerce 文本也可选 OpenRouter，或自部署的 Sub2API。',
       ],
       ['任务队列', '渲染视频或核对大表要等一会儿。用户关掉页面去回消息，任务继续跑，回来再查进度。'],
       ['作品存储', '历史作品长期存在 R2，登录后随时回来下载，各自账号隔离。'],

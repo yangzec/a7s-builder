@@ -371,7 +371,7 @@ export default {
     add: "--add erhält src/routes/index.tsx. Einzelne Commerce-Funktionen lassen sich per Konfiguration zuschalten.",
     interfaces: "Vier Erweiterungspunkte",
     adapters: [
-      "Standardmäßig BF16.ai für Text und EvoLink für Medien. Für Commerce-Texte ist auch OpenRouter möglich.",
+      "Standardmäßig BF16.ai für Text und EvoLink für Medien. Für Commerce-Texte sind auch OpenRouter oder ein selbst betriebenes Sub2API möglich.",
       "Pro SKU Waffo Pancake, Dodo oder Stripe wählen.",
       "Standard ist Cloudflare Email, alternativ Resend oder SMTP.",
       "Lokaler Probelauf oder @cloudflare/sandbox.",
@@ -448,7 +448,7 @@ export default {
     items: [
       [
         'Multimodale Generierung',
-        'Standardmäßig BF16.ai für Text und EvoLink für Medien. Für Commerce-Texte ist auch OpenRouter möglich.',
+        'Standardmäßig BF16.ai für Text und EvoLink für Medien. Für Commerce-Texte sind auch OpenRouter oder ein selbst betriebenes Sub2API möglich.',
       ],
       [
         'Warteschlange',

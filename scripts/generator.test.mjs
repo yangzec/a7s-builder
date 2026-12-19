@@ -437,6 +437,7 @@ export default defineConfig({
   assert.match(await readFile(typesPath, 'utf8'), /"allowImportingTsExtensions": true/)
   assert.match(await readFile(join(target, 'src/routes/media.tsx'), 'utf8'), /createFileRoute\('\/media'\)/)
   assert.match(await readFile(join(target, 'src/media/ai/openrouter-text.ts'), 'utf8'), /class OpenRouterTextProvider/)
+  assert.match(await readFile(join(target, 'src/media/ai/sub2api-text.ts'), 'utf8'), /class Sub2ApiTextProvider/)
   assert.match(await readFile(join(target, 'media/text-provider.ts'), 'utf8'), /resolveTextProviderConfig/)
   assert.equal(JSON.parse(create(target, '--add', 'media')).written, 0)
 })

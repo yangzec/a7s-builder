@@ -370,7 +370,7 @@ export default {
     add: "Add modules with --add and keep src/routes/index.tsx. Enable individual Commerce features in configuration.",
     interfaces: "Four extension points",
     adapters: [
-      "BF16.ai for text and EvoLink for media by default. OpenRouter is an option for Commerce text.",
+      "BF16.ai for text and EvoLink for media by default. Commerce text can also use OpenRouter or a self-hosted Sub2API deployment.",
       "Waffo Pancake, Dodo or Stripe per SKU.",
       "Cloudflare Email by default, with Resend and SMTP options.",
       "Local dry run or @cloudflare/sandbox on Workers.",
@@ -447,7 +447,7 @@ export default {
     items: [
       [
         'Multimodal generation',
-        'BF16.ai for text and EvoLink for media by default. OpenRouter is an option for Commerce text.',
+        'BF16.ai for text and EvoLink for media by default. Commerce text can also use OpenRouter or a self-hosted Sub2API deployment.',
       ],
       [
         'Job queue',
