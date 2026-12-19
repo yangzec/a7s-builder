@@ -13,6 +13,7 @@ import {
   consistentRendererSlot,
   createDefaultProviderRegistry,
   OpenRouterTextProvider,
+  Sub2ApiTextProvider,
   ProviderError,
   Providers,
   RendererPool,
@@ -1367,6 +1368,61 @@ test('OpenRouter text adapter supports agent-api & launch-assistant without BF16
     () => acceptanceService.submit(account, { taskKey: 'acceptance-key-001', kind: 'launch-assistant', intro: 'Tea', music: true, confirmUnits: 10 }),
     err => err instanceof MediaError && err.status === 403 && err.code === 'acceptance_scope_required',
   )
+})
+
+test('Sub2API text provider calls the configured HTTPS origin and rejects missing or borrowed credentials', async () => {
+  const baseCommerceEnv = {
+    DEMO_MODE: 'false',
+    MEDIA_LIVE: 'true',
+    COMMERCE_ORIGIN: 'https://media.example.com',
+    COMMERCE_DB: {},
+    MEDIA_BUCKET: {},
+    MEDIA_QUEUE: {},
+    MEDIA_UNITS: '{"agent-api":1}',
+    EVOLINK_API_KEY: 'evo-fixture',
+  }
+  const subEnv = {
+    ...baseCommerceEnv,
+    MEDIA_TEXT_PROVIDER: 'sub2api',
+    SUB2API_API_KEY: 'sub-live-fixture',
+    SUB2API_MODEL: 'gpt-4.1-mini',
+    SUB2API_BASE_URL: 'https://sub2api.example.com/v1',
+  }
+  assert.equal(configuration(subEnv, {}, () => true).services.copy, true)
+  assert.equal(configuration({ ...baseCommerceEnv, SUB2API_API_KEY: 'sub-only', SUB2API_MODEL: 'gpt-4.1-mini', SUB2API_BASE_URL: 'https://sub2api.example.com' }, {}, () => true).services.copy, false)
+
+  const calls = []
+  const provider = new Sub2ApiTextProvider(subEnv, async (url, init) => {
+    calls.push({ url, headers: init.headers, body: JSON.parse(String(init.body)) })
+    return Response.json({ choices: [{ message: { content: 'Concise agent-api launch copy.' } }] })
+  })
+  assert.equal(provider.isReady(), true)
+  const copy = await provider.generateCopy(
+    { input: { kind: 'agent-api', intro: 'Tea timer', music: false }, account: { userId: 'u1', accountId: 'a1', scopeVersion: 1 } },
+    'idem-sub-1',
+  )
+  assert.deepEqual(copy, { script: { copy: 'Concise agent-api launch copy.', scene: '', lines: [] }, cost: undefined })
+  assert.equal(calls[0].url, 'https://sub2api.example.com/v1/chat/completions')
+  assert.equal(calls[0].headers.Authorization, 'Bearer sub-live-fixture')
+  assert.equal(calls[0].body.model, 'gpt-4.1-mini')
+  assert.equal(calls[0].body.stream, false)
+
+  let fetchCalled = false
+  const neverFetch = async () => { fetchCalled = true; throw new Error('must not fetch') }
+  for (const broken of [
+    { ...subEnv, SUB2API_API_KEY: undefined, BF16_API_KEY: 'bf16-only' },
+    { ...subEnv, SUB2API_BASE_URL: 'http://sub2api.example.com' },
+    { ...subEnv, SUB2API_MODEL: 'bad model' },
+  ]) {
+    const blocked = new Sub2ApiTextProvider(broken, neverFetch)
+    assert.equal(blocked.isReady(), false)
+    await assert.rejects(
+      () => blocked.generateCopy({ input: { kind: 'agent-api', intro: 'Tea', music: false } }, 'idem-sub-bad'),
+      err => err instanceof ProviderError && err.outcome === 'failed' && err.issue === 'provider_configuration',
+    )
+  }
+  assert.equal(fetchCalled, false)
+  assert.equal(configuration({ ...subEnv, MEDIA_OWNER_MODE: 'true', BF16_API_KEY: 'bf16-fixture' }, {}, () => true).requested, false)
 })
 
 test('P1-3: queued copy jobs pin submission text provider & model and release holds with zero cross-provider requests on config change', async t => {

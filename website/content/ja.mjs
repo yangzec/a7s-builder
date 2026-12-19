@@ -364,7 +364,7 @@ export default {
     add: "--add は src/routes/index.tsx を保持します。Commerce 内の機能は個別に設定できます。",
     interfaces: "4つの拡張点",
     adapters: [
-      "文章は BF16.ai、メディアは EvoLink が標準。通常の Commerce の文章生成では OpenRouter も選べます。",
+      "文章は BF16.ai、メディアは EvoLink が標準。通常の Commerce の文章生成では OpenRouter か、自分で立てた Sub2API も選べます。",
       "SKU ごとに Waffo Pancake、Dodo、Stripe を選択。",
       "標準の Cloudflare Email のほか Resend と SMTP に対応。",
       "ローカルでの模擬実行または @cloudflare/sandbox。",
@@ -441,7 +441,7 @@ export default {
     items: [
       [
         'マルチモーダル生成',
-        '文章は BF16.ai、メディアは EvoLink が標準。通常の Commerce の文章生成では OpenRouter も選べます。',
+        '文章は BF16.ai、メディアは EvoLink が標準。通常の Commerce の文章生成では OpenRouter か、自分で立てた Sub2API も選べます。',
       ],
       ['処理待ちの管理', '動画合成や照合中に画面を閉じても処理は続きます。戻ったら進み具合を見られます。'],
       ['作品の保存', '成果物はR2に保存され、アカウント・チーム単位で隔離。ログインすればいつでも再取得できます。'],

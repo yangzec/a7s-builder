@@ -19,6 +19,7 @@ import {
 import { EvoLinkImageProvider, EvoLinkTtsProvider, EvoLinkVideoProvider } from './ai/evolink-media'
 import { fileFormat, imageExtension, providerId, readBytes, readObject } from './ai/http-transport'
 import { OpenRouterTextProvider } from './ai/openrouter-text'
+import { Sub2ApiTextProvider } from './ai/sub2api-text'
 import {
   createDefaultProviderRegistry,
   defaultProviderRegistry,
@@ -61,6 +62,7 @@ export {
   isProviderReady,
   maxRendererPoolSize,
   OpenRouterTextProvider,
+  Sub2ApiTextProvider,
   ProviderError,
   providerId,
   ProviderRegistry,

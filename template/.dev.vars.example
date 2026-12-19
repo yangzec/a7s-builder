@@ -74,6 +74,13 @@
 # OPENROUTER_API_KEY=
 # OPENROUTER_MODEL=
 
+# Built-in Sub2API TextProvider (standard Commerce live media only). Set the matching site.config.json fields first.
+# media.sub2apiBaseUrl may be the HTTPS origin or that origin with a /v1 suffix. The compiled SUB2API_BASE_URL is the origin only.
+# MEDIA_TEXT_PROVIDER=sub2api
+# SUB2API_API_KEY=
+# SUB2API_MODEL=
+# SUB2API_BASE_URL=https://sub2api.example.com
+
 # Optional runtime strategy selectors when plugging custom providers into `ProviderRegistry` (defaults: bf16 / evolink).
 # MEDIA_TEXT_PROVIDER=bf16
 # MEDIA_IMAGE_PROVIDER=evolink

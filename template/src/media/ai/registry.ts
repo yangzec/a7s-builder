@@ -13,6 +13,7 @@ import {
 } from './contracts'
 import { EvoLinkImageProvider, EvoLinkTtsProvider, EvoLinkVideoProvider } from './evolink-media'
 import { OpenRouterTextProvider } from './openrouter-text'
+import { Sub2ApiTextProvider } from './sub2api-text'
 
 const allModalities: readonly MediaModality[] = ['text', 'image', 'video', 'tts']
 
@@ -109,6 +110,7 @@ export function createDefaultProviderRegistry(): ProviderRegistry {
   return new ProviderRegistry()
     .registerText('bf16', ({ env, fetcher }) => new BF16TextProvider(env, fetcher))
     .registerText('openrouter', ({ env, fetcher }) => new OpenRouterTextProvider(env, fetcher))
+    .registerText('sub2api', ({ env, fetcher }) => new Sub2ApiTextProvider(env, fetcher))
     .registerImage('evolink', ({ env, fetcher }) => new EvoLinkImageProvider(env, fetcher))
     .registerVideo('evolink', ({ env, fetcher }) => new EvoLinkVideoProvider(env, fetcher))
     .registerTts('evolink', ({ env, fetcher }) => new EvoLinkTtsProvider(env, fetcher))

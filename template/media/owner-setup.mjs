@@ -97,6 +97,8 @@ export async function ownerSetup(project, options, deploy = invoke, env = proces
   delete next.media.bf16Model
   delete next.media.textProvider
   delete next.media.openrouterModel
+  delete next.media.sub2apiModel
+  delete next.media.sub2apiBaseUrl
   if (options['dry-run']) {
     return { mode: 'owner', worker: starter.name, deploy: false, origin: options.url ? workerOrigin(options.url, starter.name) : undefined }
   }

@@ -40,7 +40,7 @@ export function validateWorker(site, starter, worker) {
     throw new Error('Worker identity, assets, version metadata or access bindings disagree with site.config.json.')
   }
   if (site.testProtection && Object.keys(env).some(name =>
-    /^(COMMERCE_|STRIPE_|DODO_|WAFFO_|MEDIA_|BF16_|EVOLINK_|OPENROUTER_|FAL_)/.test(name) || env[name].type === 'ai')) {
+    /^(COMMERCE_|STRIPE_|DODO_|WAFFO_|MEDIA_|BF16_|EVOLINK_|OPENROUTER_|SUB2API_|FAL_)/.test(name) || env[name].type === 'ai')) {
     throw new Error('Remove live service bindings from the protected Demo.')
   }
   const db = owner ? env.MEDIA_OWNER_DB?.id : env.COMMERCE_DB?.id
@@ -72,7 +72,7 @@ export function validateWorker(site, starter, worker) {
       throw new Error('Remove unexpected MEDIA_TEXT_PROVIDER binding for the default text provider.')
     }
 
-    for (const modelKey of ['BF16_MODEL', 'OPENROUTER_MODEL']) {
+    for (const modelKey of ['BF16_MODEL', 'OPENROUTER_MODEL', 'SUB2API_MODEL']) {
       if (expectedModel?.key === modelKey) {
         if (env[modelKey]?.type !== 'text' || env[modelKey]?.value !== expectedModel.value) {
           throw new Error(`Check compiled ${modelKey} text binding against site.config.json.`)
@@ -82,7 +82,16 @@ export function validateWorker(site, starter, worker) {
       }
     }
 
-    for (const secretKey of ['BF16_API_KEY', 'OPENROUTER_API_KEY']) {
+    const expectedBaseUrl = textConfig.baseUrlBinding
+    if (expectedBaseUrl) {
+      if (env[expectedBaseUrl.key]?.type !== 'text' || env[expectedBaseUrl.key]?.value !== expectedBaseUrl.value) {
+        throw new Error(`Check compiled ${expectedBaseUrl.key} text binding against site.config.json.`)
+      }
+    } else if (env.SUB2API_BASE_URL) {
+      throw new Error('Remove conflicting SUB2API_BASE_URL binding from Worker configuration.')
+    }
+
+    for (const secretKey of ['BF16_API_KEY', 'OPENROUTER_API_KEY', 'SUB2API_API_KEY']) {
       if (expectedSecret === secretKey) {
         if (env[secretKey]?.type !== 'secret') {
           throw new Error(`Check required ${secretKey} secret binding against site.config.json.`)

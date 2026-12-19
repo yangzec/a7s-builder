@@ -368,7 +368,7 @@ export default {
     add: "--add conserva src/routes/index.tsx. Puedes activar por separado las funciones de Commerce.",
     interfaces: "Cuatro puntos de extensión",
     adapters: [
-      "BF16.ai para texto y EvoLink para medios por defecto. Commerce también admite OpenRouter para texto.",
+      "BF16.ai para texto y EvoLink para medios por defecto. El texto de Commerce también admite OpenRouter o un Sub2API autoalojado.",
       "Waffo Pancake, Dodo o Stripe por SKU.",
       "Cloudflare Email por defecto, Resend o SMTP como opciones.",
       "Simulación local o @cloudflare/sandbox.",
@@ -445,7 +445,7 @@ export default {
     items: [
       [
         'Generación multimodal',
-        'BF16.ai para texto y EvoLink para medios por defecto. Commerce también admite OpenRouter para texto.',
+        'BF16.ai para texto y EvoLink para medios por defecto. El texto de Commerce también admite OpenRouter o un Sub2API autoalojado.',
       ],
       ['Cola de tareas', 'El cliente puede cerrar la página mientras corre un vídeo o conciliación y volver después.'],
       [

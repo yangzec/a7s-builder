@@ -15,6 +15,8 @@ export interface MediaSiteSettings {
   textProvider?: string
   bf16Model?: string
   openrouterModel?: string
+  sub2apiModel?: string
+  sub2apiBaseUrl?: string
   ttsModel?: string
   brand?: MediaBrand
   bookends?: string
@@ -79,6 +81,7 @@ export function mediaCloudflare(site: MediaSiteSettings | undefined, name: strin
       ...(site.bookends ? { MEDIA_BOOKENDS: bindings.text(site.bookends) } : {}),
       ...(textProvider?.selectorBinding ? { [textProvider.selectorBinding.key]: bindings.text(textProvider.selectorBinding.value) } : {}),
       ...(textProvider?.modelBinding ? { [textProvider.modelBinding.key]: bindings.text(textProvider.modelBinding.value) } : {}),
+      ...(textProvider?.baseUrlBinding ? { [textProvider.baseUrlBinding.key]: bindings.text(textProvider.baseUrlBinding.value) } : {}),
       ...(textProvider?.secretKey ? { [textProvider.secretKey]: bindings.secret() } : {}),
       ...(prices['launch-assistant'] || prices.image || prices.video || prices.tts ? { EVOLINK_API_KEY: bindings.secret() } : {}),
       MEDIA_RENDERER: renderer ? bindings.durableObject({ worker: name, exportName: 'MediaRenderer' }) : false,
